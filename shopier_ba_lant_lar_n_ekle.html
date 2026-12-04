@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mistik Fısıltı — Kahve Falı &amp; Tarot Odası</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0714',
+            amethyst: '#1b102c',
+            velvet: '#26143d',
+            gold: '#e7be6d',
+            roseveil: '#d98cb3',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(231, 190, 109, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(217, 140, 179, 0.12), transparent 50%),
+        #0b0714;
+      color: #f8f5ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(38, 20, 61, 0.72), rgba(16, 9, 28, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(231, 190, 109, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f3d08a 0%, #d4a349 52%, #b6832c 100%);
+      color: #140b20;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(212, 163, 73, 0.28);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gold-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 12px 28px rgba(212, 163, 73, 0.38);
+    }
+
+    .gold-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tarot-card {
+      perspective: 1100px;
+      min-height: 184px;
+    }
+
+    .tarot-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 184px;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-card.is-flipped .tarot-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+
+    .tarot-back {
+      background:
+        radial-gradient(circle at center, rgba(231, 190, 109, 0.22), transparent 68%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(231, 190, 109, 0.06) 0px,
+          rgba(231, 190, 109, 0.06) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        linear-gradient(160deg, #2b1647 0%, #140a22 100%);
+      border: 1px solid rgba(231, 190, 109, 0.35);
+    }
+
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, rgba(46, 24, 74, 0.96), rgba(17, 10, 30, 0.98));
+      border: 1px solid rgba(231, 190, 109, 0.5);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(231, 190, 109, 0.3);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="font-sans text-purple-50 antialiased selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Üst Başlık ve Erişim Durumu -->
+  <header class="sticky top-0 z-30 border-b border-amber-300/15 bg-obsidian/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-300/35 bg-velvet text-xl text-amber-300 shadow-inner">
+          ✦
+        </div>
+        <div>
+          <h1 class="font-serif text-2xl font-semibold leading-none tracking-wide text-amber-200 sm:text-[26px]">
+            Mistik Fısıltı
+          </h1>
+          <p class="mt-1 text-xs text-purple-200/75">
+            Fincandaki İzler &amp; Kartların Sesi
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span
+          id="tierBadge"
+          class="inline-flex items-center gap-1.5 rounded-full border border-purple-300/20 bg-white/5 px-3 py-1.5 text-xs font-medium text-purple-200"
+        >
+          <span class="h-2 w-2 rounded-full bg-rose-400"></span>
+          Oda Kilitli
+        </span>
+
+        <span
+          id="quotaBadge"
+          class="hidden items-center rounded-full border border-amber-300/25 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-200"
+        >
+          Soru Hakkı: 0
+        </span>
+
+        <button
+          id="openPackagesTopBtn"
+          type="button"
+          class="rounded-full border border-amber-300/35 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/20"
+        >
+          Paketler
+        </button>
+
+        <a
+          href="#faqSection"
+          class="hidden rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-purple-200/85 transition hover:bg-white/10 sm:inline-flex"
+        >
+          S.S.S.
+        </a>
+
+        <a
+          href="#complaintSection"
+          class="hidden rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-purple-200/85 transition hover:bg-white/10 sm:inline-flex"
+        >
+          Şikâyet &amp; Destek
+        </a>
+
+        <button
+          id="lockSessionBtn"
+          type="button"
+          class="hidden rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-purple-200/80 transition hover:bg-white/10 hover:text-white"
+        >
+          Kilitle
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-9 px-4 py-6 sm:px-6 sm:py-9">
+    <!-- Giriş & Erişim Kodu Alanı -->
+    <section id="accessSection" class="glass-card rounded-3xl p-5 sm:p-8">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-3 lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/90">
+            Kişisel Fal &amp; Rehberlik Alanı
+          </p>
+          <h2 class="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
+            Kahve fincanının sembollerini ve tarot kartlarının mesajını keşfet.
+          </h2>
+          <p class="max-w-2xl text-sm leading-relaxed text-purple-100/80 sm:text-base">
+            Ödeme sonrası iletilen erişim kodunu girerek fal odasını açabilir, fincan fotoğrafına göre içten ve uzun soluklu yorum alabilir, tarot kartlarını çekip aklındaki soruları sohbet ederek sorabilirsin.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-amber-300/25 bg-obsidian/70 p-4 sm:p-5 lg:col-span-5">
+          <label for="accessCodeInput" class="block text-xs font-semibold uppercase tracking-wider text-amber-200/90">
+            Erişim Kodun
+          </label>
+          <div class="mt-2.5 flex flex-col gap-2.5 sm:flex-row">
+            <input
+              id="accessCodeInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Erişim kodunu buraya yaz"
+              class="w-full flex-1 rounded-xl border border-purple-300/25 bg-velvet/70 px-4 py-3 text-sm font-medium tracking-wider text-white placeholder-purple-300/45 outline-none transition focus:border-amber-300"
+            />
+            <button
+              id="unlockBtn"
+              type="button"
+              class="gold-btn shrink-0 rounded-xl px-5 py-3 text-sm"
+            >
+              Odayı Aç
+            </button>
+          </div>
+          <p id="accessFeedback" class="mt-2.5 min-h-[1.25rem] text-xs text-purple-200/75">
+            Kodun yoksa paketlerden birini seçerek hemen alabilirsin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket Kartları -->
+    <section id="packagesSection" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/85">
+            Erişim Paketleri
+          </p>
+          <h3 class="font-serif text-2xl font-semibold text-white sm:text-3xl">
+            Sana Uygun Seansı Seç
+          </h3>
+        </div>
+        <p class="text-xs text-purple-200/70">
+          200 ₺ paket yazılı yorum &amp; sohbet sunar; 1.000 ₺ VIP paket ek olarak sesli okuma içerir.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- 200 TL Paket -->
+        <div class="glass-card flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full border border-purple-300/25 bg-white/5 px-3 py-1 text-xs font-semibold text-purple-200">
+                Standart Seans
+              </span>
+              <span class="font-serif text-3xl font-bold text-amber-200">200 ₺</span>
+            </div>
+            <h4 class="mt-4 font-serif text-2xl font-semibold text-white">
+              Yazılı Fal &amp; Soru Rehberi
+            </h4>
+            <p class="mt-1.5 text-sm text-purple-200/75">
+              Kahve fincanı ve tarot açılımıyla kapsamlı yazılı yorum ve sohbet hakkı.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-purple-100/90">
+              <li class="flex items-center gap-2">
+                <span class="text-amber-300">✦</span>
+                <span><strong>5 Soru</strong> sorma hakkı</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-amber-300">✦</span>
+                <span>Fincan fotoğrafına özel detaylı yazılı kahve falı</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-amber-300">✦</span>
+                <span>3 kartlık tarot açılımı ve yazılı soru-cevap</span>
+              </li>
+              <li class="flex items-center gap-2 text-purple-300/65">
+                <span>•</span>
+                <span>Sesli okuma özelliği bu pakette kapalıdır</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+            <a
+              id="shopier200Link"
+              href="#accessSection"
+              class="gold-btn flex-1 rounded-xl px-4 py-3 text-center text-sm"
+            >
+              200 ₺ Paketi Al
+            </a>
+          </div>
+          <p id="shopier200Hint" class="mt-2 text-[11px] text-purple-300/65">
+            Shopier linki henüz eklenmemişse erişim kodu alanına yönlendirir.
+          </p>
+        </div>
+
+        <!-- 1.000 TL VIP Paket -->
+        <div class="glass-card relative flex flex-col justify-between rounded-3xl border-amber-300/45 p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-200">
+                VIP Ayrıcalık
+              </span>
+              <span class="font-serif text-3xl font-bold text-amber-300">1.000 ₺</span>
+            </div>
+            <h4 class="mt-4 font-serif text-2xl font-semibold text-white">
+              VIP Derin Okuma &amp; Sesli Anlatım
+            </h4>
+            <p class="mt-1.5 text-sm text-purple-200/75">
+              Geniş soru kotası, derin sembol analizi ve yorumları sesli dinleme imkânı.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-purple-100/90">
+              <li class="flex items-center gap-2">
+                <span class="text-amber-300">✦</span>
+                <span><strong>20 Soru</strong> sorma hakkı</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-amber-300">✦</span>
+                <span>Fincan fotoğrafına özel derin yazılı kahve falı</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-amber-300">✦</span>
+                <span>3 kartlık tarot açılımı ve detaylı sohbet</span>
+              </li>
+              <li class="flex items-center gap-2 text-amber-200">
+                <span>✦</span>
+                <span><strong>Sesli Okuma</strong> butonları ve otomatik sesli anlatım aktif</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+            <a
+              id="shopier1000Link"
+              href="#accessSection"
+              class="gold-btn flex-1 rounded-xl px-4 py-3 text-center text-sm"
+            >
+              1.000 ₺ VIP Paketi Al
+            </a>
+          </div>
+          <p id="shopier1000Hint" class="mt-2 text-[11px] text-amber-200/70">
+            Shopier linki henüz eklenmemişse erişim kodu alanına yönlendirir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fal Çalışma Alanı -->
+    <section id="workspaceSection" class="relative">
+      <!-- Kilit Katmanı -->
+      <div
+        id="workspaceLockOverlay"
+        class="absolute inset-0 z-20 flex items-start justify-center rounded-3xl bg-obsidian/85 p-4 pt-10 backdrop-blur-md sm:items-center sm:pt-4"
+      >
+        <div class="glass-card sticky top-20 w-full max-w-md rounded-3xl border-amber-400/35 p-5 text-center shadow-2xl sm:static sm:p-6">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-300/35 bg-amber-400/10 text-xl text-amber-300">
+            ☾
+          </div>
+          <h3 class="mt-3 font-serif text-2xl font-semibold text-white">
+            Fal Odası Şu An Kilitli
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-purple-200/80 sm:text-sm">
+            Kahve falı baktırmak, tarot kartlarını çekmek ve rehberle sohbet etmek için yukarıdan erişim kodunu girerek odayı aç.
+          </p>
+          <button
+            id="focusCodeBtn"
+            type="button"
+            class="gold-btn mt-4 w-full rounded-xl px-4 py-2.5 text-sm"
+          >
+            Erişim Koduna Git
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Kahve Falı & Tarot Grid -->
+        <div class="grid gap-6 lg:grid-cols-12">
+          <!-- Kahve Falı Paneli -->
+          <div class="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300/85">
+                    Fincan Yorumu
+                  </p>
+                  <h3 class="font-serif text-2xl font-semibold text-white">
+                    Kahve Falı
+                  </h3>
+                </div>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-purple-200/80">
+                  Fotoğraf Zorunlu
+                </span>
+              </div>
+
+              <div class="mt-4 space-y-3">
+                <div>
+                  <label for="coffeeMoodSelect" class="block text-xs font-medium text-purple-200/80">
+                    Odak Alanı
+                  </label>
+                  <select
+                    id="coffeeMoodSelect"
+                    class="mt-1.5 w-full rounded-xl border border-purple-300/20 bg-velvet/80 px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300"
+                  >
+                    <option value="genel">Genel Yaşam &amp; Enerji</option>
+                    <option value="ask">Aşk, Gönül &amp; İlişkiler</option>
+                    <option value="kariyer">Kariyer, İş &amp; Bereket</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="coffeePhotoInput"
+                    class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-amber-300/40 bg-obsidian/50 p-4 text-center transition hover:border-amber-300 hover:bg-obsidian/70"
+                  >
+                    <span class="text-2xl text-amber-300">☕</span>
+                    <span id="coffeeFileLabel" class="mt-1.5 text-sm font-medium text-purple-100">
+                      Fincan veya tabak fotoğrafı seç
+                    </span>
+                    <span class="mt-0.5 text-xs text-purple-300/65">
+                      JPG, PNG veya WEBP — Yorum için önce fotoğraf yükle
+                    </span>
+                    <input
+                      id="coffeePhotoInput"
+                      type="file"
+                      accept="image/*"
+                      class="hidden"
+                    />
+                  </label>
+                </div>
+
+                <div id="coffeePreviewBox" class="hidden overflow-hidden rounded-2xl border border-amber-300/25 bg-obsidian/70 p-2.5">
+                  <div class="flex items-center justify-between gap-2 pb-2">
+                    <span id="coffeeFileName" class="truncate text-xs font-medium text-amber-200"></span>
+                    <button
+                      id="clearCoffeePhotoBtn"
+                      type="button"
+                      class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-purple-200 hover:bg-white/10"
+                    >
+                      Kaldır
+                    </button>
+                  </div>
+                  <img
+                    id="coffeePreviewImg"
+                    src=""
+                    alt="Yüklenen kahve fincanı önizlemesi"
+                    class="max-h-52 w-full rounded-xl object-cover"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <button
+                  id="interpretCoffeeBtn"
+                  type="button"
+                  class="gold-btn w-full rounded-xl px-4 py-3 text-sm"
+                >
+                  Fincanı Yorumla
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-2xl border border-white/10 bg-obsidian/60 p-4">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-200/85">
+                  Kahve Falı Yorumu
+                </span>
+                <!-- Yalnızca VIP pakette görünür -->
+                <button
+                  id="speakCoffeeBtn"
+                  type="button"
+                  class="hidden items-center gap-1.5 rounded-lg border border-amber-300/35 bg-amber-400/15 px-2.5 py-1 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
+                >
+                  <span>🔊</span>
+                  <span>Sesli Oku</span>
+                </button>
+              </div>
+              <div
+                id="coffeeResultBox"
+                class="custom-scroll max-h-80 overflow-y-auto whitespace-pre-line text-sm leading-relaxed text-purple-100/90"
+              >
+                Henüz fincan yorumu yapılmadı. Fincan fotoğrafını yükleyip "Fincanı Yorumla" butonuna basabilirsin; sana fincanındaki akışı ve detayları içtenlikle anlatayım.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarot Açılımı Paneli -->
+          <div class="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300/85">
+                    3 Kart Rehberliği
+                  </p>
+                  <h3 class="font-serif text-2xl font-semibold text-white">
+                    Tarot Açılımı
+                  </h3>
+                </div>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-purple-200/80">
+                  Geçmiş • Şimdi • Yol
+                </span>
+              </div>
+
+              <p class="mt-2 text-xs leading-relaxed text-purple-200/75 sm:text-sm">
+                Niyetini tut ve üç kart çek. Kartların üzerine tıklayarak tek tek çevirebilir veya açılımın tamamını okuyabilirsin.
+              </p>
+
+              <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="tarot-card cursor-pointer" data-card-index="0">
+                  <div class="tarot-card-inner">
+                    <div class="tarot-face tarot-back flex flex-col items-center justify-center p-3 text-center">
+                      <span class="text-2xl text-amber-300">✧</span>
+                      <span class="mt-1 text-xs font-semibold uppercase tracking-wider text-amber-200/85">1. Kart</span>
+                      <span class="mt-0.5 text-[11px] text-purple-200/70">Geçmiş İz</span>
+                    </div>
+                    <div class="tarot-face tarot-front flex flex-col justify-between p-3.5 text-left">
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300/85">Geçmiş İz</span>
+                      <h4 id="tarotName0" class="font-serif text-lg font-bold leading-snug text-white"></h4>
+                      <p id="tarotDesc0" class="line-clamp-4 text-xs leading-relaxed text-purple-100/85"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tarot-card cursor-pointer" data-card-index="1">
+                  <div class="tarot-card-inner">
+                    <div class="tarot-face tarot-back flex flex-col items-center justify-center p-3 text-center">
+                      <span class="text-2xl text-amber-300">✧</span>
+                      <span class="mt-1 text-xs font-semibold uppercase tracking-wider text-amber-200/85">2. Kart</span>
+                      <span class="mt-0.5 text-[11px] text-purple-200/70">Şimdiki Hal</span>
+                    </div>
+                    <div class="tarot-face tarot-front flex flex-col justify-between p-3.5 text-left">
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300/85">Şimdiki Hal</span>
+                      <h4 id="tarotName1" class="font-serif text-lg font-bold leading-snug text-white"></h4>
+                      <p id="tarotDesc1" class="line-clamp-4 text-xs leading-relaxed text-purple-100/85"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tarot-card cursor-pointer" data-card-index="2">
+                  <div class="tarot-card-inner">
+                    <div class="tarot-face tarot-back flex flex-col items-center justify-center p-3 text-center">
+                      <span class="text-2xl text-amber-300">✧</span>
+                      <span class="mt-1 text-xs font-semibold uppercase tracking-wider text-amber-200/85">3. Kart</span>
+                      <span class="mt-0.5 text-[11px] text-purple-200/70">Önündeki Yol</span>
+                    </div>
+                    <div class="tarot-face tarot-front flex flex-col justify-between p-3.5 text-left">
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300/85">Önündeki Yol</span>
+                      <h4 id="tarotName2" class="font-serif text-lg font-bold leading-snug text-white"></h4>
+                      <p id="tarotDesc2" class="line-clamp-4 text-xs leading-relaxed text-purple-100/85"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <button
+                  id="drawTarotBtn"
+                  type="button"
+                  class="gold-btn w-full rounded-xl px-4 py-3 text-sm"
+                >
+                  3 Kart Çek ve Yorumla
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-2xl border border-white/10 bg-obsidian/60 p-4">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-200/85">
+                  Tarot Açılım Yorumu
+                </span>
+                <!-- Yalnızca VIP pakette görünür -->
+                <button
+                  id="speakTarotBtn"
+                  type="button"
+                  class="hidden items-center gap-1.5 rounded-lg border border-amber-300/35 bg-amber-400/15 px-2.5 py-1 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
+                >
+                  <span>🔊</span>
+                  <span>Sesli Oku</span>
+                </button>
+              </div>
+              <div
+                id="tarotResultBox"
+                class="custom-scroll max-h-72 overflow-y-auto whitespace-pre-line text-sm leading-relaxed text-purple-100/90"
+              >
+                Henüz tarot kartı çekilmedi. Niyetini tutup "3 Kart Çek ve Yorumla" butonuna basabilirsin.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru-Cevap Sohbet Alanı -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300/85">
+                Mistik Rehber Sohbeti
+              </p>
+              <h3 class="font-serif text-2xl font-semibold text-white">
+                Sorularını Sor
+              </h3>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <span
+                id="remainingQuestionsLabel"
+                class="rounded-full border border-amber-300/25 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-200"
+              >
+                Kalan Soru: 0
+              </span>
+              <!-- Yalnızca VIP pakette görünür -->
+              <button
+                id="speakChatBtn"
+                type="button"
+                class="hidden items-center gap-1.5 rounded-xl border border-amber-300/35 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
+              >
+                <span>🔊</span>
+                <span>Son Yanıtı Oku</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="chatMessagesBox"
+            class="custom-scroll mt-4 max-h-96 space-y-3 overflow-y-auto rounded-2xl border border-white/10 bg-obsidian/55 p-4"
+          >
+            <div class="rounded-2xl border border-amber-300/20 bg-velvet/65 p-3.5 text-sm leading-relaxed text-purple-100">
+              <span class="mb-1 block text-xs font-semibold text-amber-200">Mistik Rehber</span>
+              Hoş geldin canım. Kahve fincanında gördüğün ya da merak ettiğin noktaları, çektiğin tarot kartlarını veya içini kurcalayan herhangi bir konuyu sanki karşılıklı sohbet ediyormuşuz gibi rahatça sorabilirsin.
+            </div>
+          </div>
+
+          <form id="chatForm" class="mt-4 flex flex-col gap-2.5 sm:flex-row">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="Sorunu buraya yaz..."
+              class="w-full flex-1 rounded-xl border border-purple-300/25 bg-velvet/80 px-4 py-3 text-sm text-white placeholder-purple-300/45 outline-none transition focus:border-amber-300"
+            />
+            <button
+              id="sendQuestionBtn"
+              type="submit"
+              class="gold-btn shrink-0 rounded-xl px-6 py-3 text-sm"
+            >
+              Soruyu Gönder
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular (S.S.S.) -->
+    <section id="faqSection" class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="mb-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/85">
+          Merak Edilenler
+        </p>
+        <h3 class="font-serif text-2xl font-semibold text-white sm:text-3xl">
+          Sıkça Sorulan Sorular
+        </h3>
+      </div>
+
+      <div class="space-y-3">
+        <details class="rounded-2xl border border-white/10 bg-obsidian/55 p-4 open:border-amber-300/30">
+          <summary class="cursor-pointer list-none text-sm font-semibold text-amber-100 sm:text-base">
+            1. Erişim kodunu girdikten sonra odayı nasıl kullanabilirim?
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-purple-200/80">
+            Erişim kodunu yazıp "Odayı Aç" butonuna bastığında kilit kalkar. Kahve falı için fincan veya tabak fotoğrafı yükleyip "Fincanı Yorumla" diyebilir, tarot bölümünde 3 kart çekebilir ve seçtiğin pakete göre soru hakkın dahilinde sohbet alanından sorular sorabilirsin.
+          </p>
+        </details>
+
+        <details class="rounded-2xl border border-white/10 bg-obsidian/55 p-4 open:border-amber-300/30">
+          <summary class="cursor-pointer list-none text-sm font-semibold text-amber-100 sm:text-base">
+            2. 200 ₺ Standart paket ile 1.000 ₺ VIP paket arasındaki fark nedir?
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-purple-200/80">
+            200 ₺ pakette 5 soru hakkı, yazılı kahve falı ve tarot açılımı yer alır; sesli okuma kapalıdır. 1.000 ₺ VIP pakette ise 20 soru hakkı, daha derin değerlendirme notları ve yorumları hem otomatik hem butonla sesli dinleme özelliği bulunur.
+          </p>
+        </details>
+
+        <details class="rounded-2xl border border-white/10 bg-obsidian/55 p-4 open:border-amber-300/30">
+          <summary class="cursor-pointer list-none text-sm font-semibold text-amber-100 sm:text-base">
+            3. Kahve falı baktırmak için fotoğraf yüklemek zorunlu mu?
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-purple-200/80">
+            Evet. Fincan veya tabak fotoğrafı seçilmeden kahve falı yorumu üretilmez. Telefonundan veya bilgisayarından fincan görselini seçip önizlemesini gördükten sonra yorum alabilirsin.
+          </p>
+        </details>
+
+        <details class="rounded-2xl border border-white/10 bg-obsidian/55 p-4 open:border-amber-300/30">
+          <summary class="cursor-pointer list-none text-sm font-semibold text-amber-100 sm:text-base">
+            4. Sayfayı yenilersem veya tarayıcıyı kapatırsam ne olur?
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-purple-200/80">
+            Oturum durumun tarayıcıda tutulur; ancak güvenlik veya yeni bir seans başlatmak istersen üstteki "Kilitle" butonuyla odayı kapatıp yeniden kod girebilirsin.
+          </p>
+        </details>
+
+        <details class="rounded-2xl border border-white/10 bg-obsidian/55 p-4 open:border-amber-300/30">
+          <summary class="cursor-pointer list-none text-sm font-semibold text-amber-100 sm:text-base">
+            5. Bir sorun, gecikme veya şikâyetim olursa nereye yazmalıyım?
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-purple-200/80">
+            Hemen aşağıdaki "Şikâyet &amp; Destek Bildirimi" bölümünden konu seçip mesajını bırakabilir, yaşadığın durumu kayıt altına alabilirsin.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Şikâyet & Destek Bölümü -->
+    <section id="complaintSection" class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="space-y-2.5 lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/85">
+            Geri Bildirim &amp; Çözüm
+          </p>
+          <h3 class="font-serif text-2xl font-semibold text-white sm:text-3xl">
+            Şikâyet ve Destek Talebi
+          </h3>
+          <p class="text-sm leading-relaxed text-purple-200/80">
+            Erişim kodunla ilgili bir aksaklık, ödeme/paket sorusu, sesli okuma sorunu veya seansla ilgili herhangi bir şikâyetin varsa buradan detaylıca iletebilirsin.
+          </p>
+          <div class="rounded-2xl border border-amber-300/20 bg-obsidian/55 p-4 text-xs leading-relaxed text-purple-200/75">
+            İpucu: Şikâyetini yazarken hangi paketi kullandığını ve ne zaman karşılaştığını belirtirsen inceleme çok daha hızlı olur.
+          </div>
+        </div>
+
+        <div class="space-y-4 lg:col-span-7">
+          <form id="complaintForm" class="space-y-3.5 rounded-2xl border border-white/10 bg-obsidian/60 p-4 sm:p-5">
+            <div class="grid gap-3.5 sm:grid-cols-2">
+              <div>
+                <label for="complaintName" class="block text-xs font-medium text-purple-200/85">
+                  Adın veya Rumuzun
+                </label>
+                <input
+                  id="complaintName"
+                  type="text"
+                  placeholder="Örn: Ayşe / Misafir"
+                  class="mt-1.5 w-full rounded-xl border border-purple-300/20 bg-velvet/75 px-3.5 py-2.5 text-sm text-white placeholder-purple-300/40 outline-none focus:border-amber-300"
+                />
+              </div>
+
+              <div>
+                <label for="complaintTopic" class="block text-xs font-medium text-purple-200/85">
+                  Konu Başlığı
+                </label>
+                <select
+                  id="complaintTopic"
+                  class="mt-1.5 w-full rounded-xl border border-purple-300/20 bg-velvet/75 px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300"
+                >
+                  <option value="Erişim Kodu Sorunu">Erişim Kodu Sorunu</option>
+                  <option value="Paket / Ödeme Talebi">Paket / Ödeme Talebi</option>
+                  <option value="Yorum veya Sohbet Memnuniyetsizliği">Yorum veya Sohbet Memnuniyetsizliği</option>
+                  <option value="Mobil / Görünüm Hatası">Mobil / Görünüm Hatası</option>
+                  <option value="Diğer Şikâyet">Diğer Şikâyet</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="complaintText" class="block text-xs font-medium text-purple-200/85">
+                Şikâyet veya Mesajın
+              </label>
+              <textarea
+                id="complaintText"
+                rows="3"
+                placeholder="Yaşadığın sorunu veya şikâyetini açıkça yaz..."
+                class="mt-1.5 w-full rounded-xl border border-purple-300/20 bg-velvet/75 px-3.5 py-2.5 text-sm text-white placeholder-purple-300/40 outline-none focus:border-amber-300"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span id="complaintFeedback" class="text-xs text-amber-200/90"></span>
+              <button
+                type="submit"
+                class="gold-btn rounded-xl px-5 py-2.5 text-sm"
+              >
+                Şikâyeti Kaydet
+              </button>
+            </div>
+          </form>
+
+          <!-- Kaydedilen Şikâyetler Listesi -->
+          <div class="rounded-2xl border border-white/10 bg-obsidian/50 p-4">
+            <div class="mb-2.5 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-200/85">
+                İletilen Kayıtlar
+              </span>
+              <span id="complaintCountLabel" class="text-xs text-purple-300/70">0 kayıt</span>
+            </div>
+            <div id="complaintListBox" class="custom-scroll max-h-56 space-y-2.5 overflow-y-auto text-sm text-purple-100/85">
+              <p class="text-xs text-purple-300/65">
+                Henüz kayıtlı bir şikâyet bulunmuyor.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yönetim / Ayarlar Paneli (?admin=1 veya Ctrl+Shift+A ile açılır) -->
+    <section
+      id="adminPanelSection"
+      class="glass-card hidden rounded-3xl border-amber-300/40 p-5 sm:p-6"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Yönetici Ayarları</span>
+          <h3 class="font-serif text-2xl font-semibold text-white">Paket Kodları ve Ödeme Bağlantıları</h3>
+        </div>
+        <button
+          id="closeAdminBtn"
+          type="button"
+          class="rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-purple-200 hover:bg-white/10"
+        >
+          Kapat
+        </button>
+      </div>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="cfgStandardCode" class="block text-xs font-semibold text-purple-200">200 ₺ Erişim Kodu</label>
+          <input
+            id="cfgStandardCode"
+            type="text"
+            class="mt-1.5 w-full rounded-xl border border-white/15 bg-velvet/80 px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300"
+          />
+        </div>
+        <div>
+          <label for="cfgVipCode" class="block text-xs font-semibold text-purple-200">1.000 ₺ VIP Erişim Kodu</label>
+          <input
+            id="cfgVipCode"
+            type="text"
+            class="mt-1.5 w-full rounded-xl border border-white/15 bg-velvet/80 px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300"
+          />
+        </div>
+        <div>
+          <label for="cfgStandardUrl" class="block text-xs font-semibold text-purple-200">200 ₺ Shopier Bağlantısı</label>
+          <input
+            id="cfgStandardUrl"
+            type="url"
+            placeholder="https://..."
+            class="mt-1.5 w-full rounded-xl border border-white/15 bg-velvet/80 px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300"
+          />
+        </div>
+        <div>
+          <label for="cfgVipUrl" class="block text-xs font-semibold text-purple-200">1.000 ₺ VIP Shopier Bağlantısı</label>
+          <input
+            id="cfgVipUrl"
+            type="url"
+            placeholder="https://..."
+            class="mt-1.5 w-full rounded-xl border border-white/15 bg-velvet/80 px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300"
+          />
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span id="adminSaveStatus" class="text-xs text-emerald-300"></span>
+        <div class="flex gap-2">
+          <button
+            id="resetConfigBtn"
+            type="button"
+            class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-purple-200 hover:bg-white/10"
+          >
+            Varsayılana Dön
+          </button>
+          <button
+            id="saveConfigBtn"
+            type="button"
+            class="gold-btn rounded-xl px-5 py-2 text-xs"
+          >
+            Ayarları Kaydet
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-purple-300/60">
+    Mistik Fısıltı — Eğlence ve kişisel farkındalık amaçlı mistik rehberlik alanıdır.
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mistik_fisilti_config_v1';
+      const SESSION_KEY = 'mistik_fisilti_tier_v1';
+      const COMPLAINTS_KEY = 'mistik_fisilti_complaints_v1';
+
+      const DEFAULT_CONFIG = {
+        standardCode: 'FAL200TL',
+        vipCode: 'VIP1000TL',
+        standardUrl: 'https://shopier.com/53809722',
+        vipUrl: 'https://shopier.com/53809788',
+      };
+
+      const TIERS = {
+        standard: {
+          key: 'standard',
+          label: 'Standart (200 ₺)',
+          questionLimit: 5,
+          voiceEnabled: false,
+        },
+        vip: {
+          key: 'vip',
+          label: 'VIP (1.000 ₺)',
+          questionLimit: 20,
+          voiceEnabled: true,
+        },
+      };
+
+      const TAROT_DECK = [
+        {
+          name: 'Ay',
+          short: 'Sezgiler, gizli kalan detaylar ve içsel dalgalanmalar öne çıkıyor.',
+          past: 'Geçmiş dönemde tam olarak netleşmeyen duygular, söylenmemiş sözler ve içten içe hissettiğin ama adını koyamadığın durumlar bugün olaylara bakışını derinden etkilemiş. Bir şeylerin eksik kaldığını fark ettiğin anlar seni daha dikkatli ve sezgisel biri yapmış.',
+          present: 'Şu an karşına çıkan tablo ilk bakışta biraz buğulu olabilir; olayların tamamı henüz gün yüzüne çıkmamış. Bu dönemde aceleyle hüküm vermek yerine içine dönmek, rüyalarına, hislerine ve küçük detaylara kulak vermek sana çok şey fısıldayacak.',
+          future: 'Önündeki günlerde sis perdesi yavaş yavaş aralanıyor. Kafandaki soru işaretleri yerini daha berrak bir farkındalığa bırakacak ve iç sesine güvendiğin noktada doğru yolu kendiliğinden seçtiğini göreceksin.',
+        },
+        {
+          name: 'Yıldız',
+          short: 'Umut, yenilenme, ilham ve doğru yönde ilerleyen bir bereket akışı var.',
+          past: 'Daha önce seni yoran, enerjini tüketen ya da "acaba ne zaman toparlanacağım?" dedirten bir dönemin ardından yeniden nefes almaya başladığın bir eşikten geçmişsin. Yaşadığın o yorgunluk seni köreltmemiş, aksine ne istediğini daha iyi bilmeni sağlamış.',
+          present: 'Şu sıralar içindeki umut ışığı yeniden canlanıyor. Kalbinde hâlâ canlı tuttuğun o samimi niyet, bugün sana hem moral hem de yön veriyor. Kendini küçümsemeden, adım adım kendi ışığını ortaya koyma zamanındasın.',
+          future: 'Önümüzdeki süreçte ferahlama, gönül rahatlığı ve beklediğin bir kapının aralanması öne çıkıyor. Umutlarını canlı tuttuğun ve samimiyetle ilerlediğin sürece hayatın akışı sana daha destekleyici bir yüzünü gösterecek.',
+        },
+        {
+          name: 'Güneş',
+          short: 'Aydınlanma, açıklık, samimiyet ve canlılık getiren güçlü bir kart.',
+          past: 'Geçmişte seni düşündüren, içini sıkan ya da belirsizlik yaratan konuların ardından yavaş yavaş ısınmaya ve aydınlanmaya başladığın bir süreç yaşamışsın. Kendi değerini ve gücünü yeniden hatırladığın anlar olmuş.',
+          present: 'Şu an enerjin çok daha görünür, sıcak ve anlaşılır bir noktada. Saklandığın veya geri planda durduğun yerden çıkıp duygularını ve düşüncelerini açıkça paylaşmak, çevrendeki insanlarla arandaki mesafeyi yumuşatabilir.',
+          future: 'Önündeki yolda içini ısıtacak gelişmeler, netleşen konuşmalar ve verdiğin emeğin karşılığını görme hali var. Kendin olmaktan çekinmediğin her adımda daha fazla açıklık ve huzur bulacaksın.',
+        },
+        {
+          name: 'Kader Çarkı',
+          short: 'Dönüm noktaları, zamanlama ve beklenmedik yön değişimleri.',
+          past: 'Geçmişte senin elinde olmayan ya da tam tersi, hiç beklemediğin bir gelişme hayatındaki bazı dengeleri yerinden oynatmış olabilir. O kırılma anı o gün zor görünse de seni bugünkü noktaya taşıyan dönemeçlerden biri olmuş.',
+          present: 'Şimdi hayat çarkı yeniden hareket halinde; sabit duran bazı konular kıpırdanmaya başlıyor. Her şeyi tek başına kontrol etmeye çalışmak yerine akıştaki değişimleri okumak ve esnek kalmak sana avantaj sağlayacak.',
+          future: 'Önümüzdeki günlerde zamanlama ve şartlar senin lehine dönmeye çok müsait. Beklemediğin bir haber, yeni bir tanışma ya da planların aniden hızlanması gibi hareketli ve bereketli gelişmeler kapıda.',
+        },
+        {
+          name: 'Tılsım İkilisi',
+          short: 'Denge kurma, öncelikleri sıralama ve gündelik tempoyu uyumlama.',
+          past: 'Son dönemde aynı anda hem iş/sorumluluk hem de özel hayat ve duygusal konular arasında ip üstünde yürür gibi denge kurmaya çalışmışsın. Bir tarafa yetişirken diğer taraftan biraz eksildiğini hissettiğin günler olmuş.',
+          present: 'Şu an elindeki imkanları, zamanını ve enerjini doğru paylaştırmak en önemli konu. Her şeye aynı anda yetişmeye çalışmak yerine neyin gerçekten öncelikli olduğunu seçmek zihnini çok rahatlatacak.',
+          future: 'Önündeki süreçte tempoyu kendi ritmine uydurdukça hem maddi hem manevi düzenin daha sağlam oturacak. Küçük ama istikrarlı adımlarla ilerlediğinde yüklerin gözünde büyümeyecek.',
+        },
+        {
+          name: 'Kupa Ası',
+          short: 'Yeni bir duygu filizi, kalpten gelen bağ ve duygusal tazelenme.',
+          past: 'Geçmişte kalbini yoran, kırgınlık bırakan ya da seni duygusal olarak geri çekilmeye iten yaşanmışlıkların ardından kendini yeniden açmaya ve yumuşatmaya başladığın bir dönemden geçmişsin.',
+          present: 'Şu an gönül dünyanda taze, içten ve şefkatli bir enerji filizleniyor. İster bir ilişki ister kendinle kurduğun bağ olsun, kalbini tamamen kapatmadan ama sınırlarını da koruyarak yaklaşmak sana iyi gelecek.',
+          future: 'Önümüzdeki günlerde duygularını ısıtacak samimi bir yakınlaşma, içini ferahlatan bir konuşma veya seni heyecanlandıran yeni bir başlangıç ihtimali oldukça güçlü.',
+        },
+      ];
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_CONFIG };
+          const parsed = JSON.parse(raw);
+          return {
+            standardCode: String(parsed.standardCode || DEFAULT_CONFIG.standardCode).trim(),
+            vipCode: String(parsed.vipCode || DEFAULT_CONFIG.vipCode).trim(),
+            standardUrl: String(parsed.standardUrl || '').trim(),
+            vipUrl: String(parsed.vipUrl || '').trim(),
+          };
+        } catch (err) {
+          return { ...DEFAULT_CONFIG };
+        }
+      }
+
+      function saveConfig(cfg) {
+        try {
+          const serialized = JSON.stringify(cfg);
+          localStorage.setItem(STORAGE_KEY, serialized);
+          sessionStorage.setItem(STORAGE_KEY, serialized);
+        } catch (err) {
+          // Depolama kısıtında sessiz devam et
+        }
+      }
+
+      function readSessionTier() {
+        try {
+          return sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY) || null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeSessionTier(tierKey) {
+        try {
+          if (tierKey) {
+            sessionStorage.setItem(SESSION_KEY, tierKey);
+            localStorage.setItem(SESSION_KEY, tierKey);
+          } else {
+            sessionStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem(SESSION_KEY);
+          }
+        } catch (err) {
+          // Depolama kısıtında sessiz devam et
+        }
+      }
+
+      function loadComplaints() {
+        try {
+          const raw = localStorage.getItem(COMPLAINTS_KEY) || sessionStorage.getItem(COMPLAINTS_KEY);
+          if (!raw) return [];
+          const list = JSON.parse(raw);
+          return Array.isArray(list) ? list : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveComplaints(list) {
+        try {
+          const serialized = JSON.stringify(list);
+          localStorage.setItem(COMPLAINTS_KEY, serialized);
+          sessionStorage.setItem(COMPLAINTS_KEY, serialized);
+        } catch (err) {
+          // Depolama kısıtında sessiz devam et
+        }
+      }
+
+      let config = loadConfig();
+      let unlockedTier = null;
+      let questionsAskedCount = 0;
+      let coffeePhotoDataUrl = '';
+      let coffeePhotoName = '';
+      let lastCoffeeText = '';
+      let lastTarotText = '';
+      let lastChatText = '';
+      let drawnCards = [];
+      let complaintsList = loadComplaints();
+
+      // DOM referansları
+      const tierBadge = document.getElementById('tierBadge');
+      const quotaBadge = document.getElementById('quotaBadge');
+      const lockSessionBtn = document.getElementById('lockSessionBtn');
+      const openPackagesTopBtn = document.getElementById('openPackagesTopBtn');
+      const packagesSection = document.getElementById('packagesSection');
+      const shopier200Link = document.getElementById('shopier200Link');
+      const shopier1000Link = document.getElementById('shopier1000Link');
+      const shopier200Hint = document.getElementById('shopier200Hint');
+      const shopier1000Hint = document.getElementById('shopier1000Hint');
+
+      const accessCodeInput = document.getElementById('accessCodeInput');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const accessFeedback = document.getElementById('accessFeedback');
+      const workspaceLockOverlay = document.getElementById('workspaceLockOverlay');
+      const focusCodeBtn = document.getElementById('focusCodeBtn');
+
+      const coffeeMoodSelect = document.getElementById('coffeeMoodSelect');
+      const coffeePhotoInput = document.getElementById('coffeePhotoInput');
+      const coffeeFileLabel = document.getElementById('coffeeFileLabel');
+      const coffeePreviewBox = document.getElementById('coffeePreviewBox');
+      const coffeeFileName = document.getElementById('coffeeFileName');
+      const clearCoffeePhotoBtn = document.getElementById('clearCoffeePhotoBtn');
+      const coffeePreviewImg = document.getElementById('coffeePreviewImg');
+      const interpretCoffeeBtn = document.getElementById('interpretCoffeeBtn');
+      const coffeeResultBox = document.getElementById('coffeeResultBox');
+      const speakCoffeeBtn = document.getElementById('speakCoffeeBtn');
+
+      const tarotCardsEls = Array.from(document.querySelectorAll('.tarot-card'));
+      const drawTarotBtn = document.getElementById('drawTarotBtn');
+      const tarotResultBox = document.getElementById('tarotResultBox');
+      const speakTarotBtn = document.getElementById('speakTarotBtn');
+
+      const remainingQuestionsLabel = document.getElementById('remainingQuestionsLabel');
+      const speakChatBtn = document.getElementById('speakChatBtn');
+      const chatMessagesBox = document.getElementById('chatMessagesBox');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const sendQuestionBtn = document.getElementById('sendQuestionBtn');
+
+      const complaintForm = document.getElementById('complaintForm');
+      const complaintName = document.getElementById('complaintName');
+      const complaintTopic = document.getElementById('complaintTopic');
+      const complaintText = document.getElementById('complaintText');
+      const complaintFeedback = document.getElementById('complaintFeedback');
+      const complaintCountLabel = document.getElementById('complaintCountLabel');
+      const complaintListBox = document.getElementById('complaintListBox');
+
+      const adminPanelSection = document.getElementById('adminPanelSection');
+      const closeAdminBtn = document.getElementById('closeAdminBtn');
+      const cfgStandardCode = document.getElementById('cfgStandardCode');
+      const cfgVipCode = document.getElementById('cfgVipCode');
+      const cfgStandardUrl = document.getElementById('cfgStandardUrl');
+      const cfgVipUrl = document.getElementById('cfgVipUrl');
+      const saveConfigBtn = document.getElementById('saveConfigBtn');
+      const resetConfigBtn = document.getElementById('resetConfigBtn');
+      const adminSaveStatus = document.getElementById('adminSaveStatus');
+
+      function normalizeCode(val) {
+        return String(val || '').trim().toUpperCase();
+      }
+
+      function isVipActive() {
+        return unlockedTier === 'vip';
+      }
+
+      function getQuestionLimit() {
+        if (!unlockedTier || !TIERS[unlockedTier]) return 0;
+        return TIERS[unlockedTier].questionLimit;
+      }
+
+      function getRemainingQuestions() {
+        return Math.max(0, getQuestionLimit() - questionsAskedCount);
+      }
+
+      function stopSpeech() {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (err) {
+          // Tarayıcı ses desteği yoksa geç
+        }
+      }
+
+      // Sesli okuma yalnızca VIP pakette aktif
+      function speakVipText(text) {
+        if (!isVipActive()) {
+          stopSpeech();
+          return;
+        }
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const chunks = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean];
+            chunks.forEach((part) => {
+              const sentence = part.trim();
+              if (!sentence) return;
+              const utter = new SpeechSynthesisUtterance(sentence);
+              utter.lang = 'tr-TR';
+              utter.rate = 0.94;
+              utter.pitch = 1.02;
+              window.speechSynthesis.speak(utter);
+            });
+          }
+        } catch (err) {
+          // Ses sentez hatasında sessiz devam et
+        }
+      }
+
+      function applyPackageLinks() {
+        if (config.standardUrl) {
+          shopier200Link.href = config.standardUrl;
+          shopier200Link.target = '_blank';
+          shopier200Link.rel = 'noopener noreferrer';
+          if (shopier200Hint) {
+            shopier200Hint.textContent = 'Shopier ödeme sayfasına yönlendirir.';
+          }
+        } else {
+          shopier200Link.href = '#accessSection';
+          shopier200Link.removeAttribute('target');
+          shopier200Link.removeAttribute('rel');
+          if (shopier200Hint) {
+            shopier200Hint.textContent = 'Shopier linki henüz eklenmemiş; erişim kodu alanına gider.';
+          }
+        }
+
+        if (config.vipUrl) {
+          shopier1000Link.href = config.vipUrl;
+          shopier1000Link.target = '_blank';
+          shopier1000Link.rel = 'noopener noreferrer';
+          if (shopier1000Hint) {
+            shopier1000Hint.textContent = 'Shopier VIP ödeme sayfasına yönlendirir.';
+          }
+        } else {
+          shopier1000Link.href = '#accessSection';
+          shopier1000Link.removeAttribute('target');
+          shopier1000Link.removeAttribute('rel');
+          if (shopier1000Hint) {
+            shopier1000Hint.textContent = 'Shopier linki henüz eklenmemiş; erişim kodu alanına gider.';
+          }
+        }
+      }
+
+      function syncVoiceButtonsVisibility() {
+        const vip = isVipActive();
+        speakCoffeeBtn.classList.toggle('hidden', !vip);
+        speakCoffeeBtn.classList.toggle('inline-flex', vip);
+
+        speakTarotBtn.classList.toggle('hidden', !vip);
+        speakTarotBtn.classList.toggle('inline-flex', vip);
+
+        speakChatBtn.classList.toggle('hidden', !vip);
+        speakChatBtn.classList.toggle('inline-flex', vip);
+
+        if (!vip) {
+          stopSpeech();
+        }
+      }
+
+      function updateAccessUI() {
+        const remaining = getRemainingQuestions();
+
+        if (!unlockedTier) {
+          workspaceLockOverlay.classList.remove('hidden');
+          lockSessionBtn.classList.add('hidden');
+          quotaBadge.classList.add('hidden');
+          quotaBadge.classList.remove('inline-flex');
+
+          tierBadge.innerHTML = '<span class="h-2 w-2 rounded-full bg-rose-400"></span> Oda Kilitli';
+          remainingQuestionsLabel.textContent = 'Kalan Soru: 0';
+          chatInput.disabled = true;
+          sendQuestionBtn.disabled = true;
+          syncVoiceButtonsVisibility();
+          return;
+        }
+
+        workspaceLockOverlay.classList.add('hidden');
+        lockSessionBtn.classList.remove('hidden');
+        quotaBadge.classList.remove('hidden');
+        quotaBadge.classList.add('inline-flex');
+
+        const tierInfo = TIERS[unlockedTier];
+        tierBadge.innerHTML = `<span class="h-2 w-2 rounded-full bg-emerald-400"></span> ${tierInfo.label}`;
+        quotaBadge.textContent = `Kalan Soru: ${remaining}/${tierInfo.questionLimit}`;
+        remainingQuestionsLabel.textContent = `Kalan Soru: ${remaining} (Toplam ${tierInfo.questionLimit})`;
+
+        const hasQuota = remaining > 0;
+        chatInput.disabled = !hasQuota;
+        sendQuestionBtn.disabled = !hasQuota;
+        chatInput.placeholder = hasQuota
+          ? 'Sorunu buraya yaz...'
+          : 'Soru hakkın tamamlandı. Yeni paket kodu ile devam edebilirsin.';
+
+        syncVoiceButtonsVisibility();
+      }
+
+      function unlockWithTier(tierKey, messageText) {
+        if (!TIERS[tierKey]) return;
+        unlockedTier = tierKey;
+        questionsAskedCount = 0;
+        writeSessionTier(tierKey);
+        updateAccessUI();
+
+        accessFeedback.className = 'mt-2.5 min-h-[1.25rem] text-xs font-medium text-emerald-300';
+        accessFeedback.textContent =
+          messageText || `${TIERS[tierKey].label} aktif edildi. Fal odası açıldı.`;
+      }
+
+      function lockSession() {
+        unlockedTier = null;
+        questionsAskedCount = 0;
+        writeSessionTier(null);
+        stopSpeech();
+        updateAccessUI();
+        accessFeedback.className = 'mt-2.5 min-h-[1.25rem] text-xs text-purple-200/75';
+        accessFeedback.textContent = 'Oturum kilitlendi. Yeni bir erişim kodu girebilirsin.';
+      }
+
+      function handleCodeSubmit() {
+        const entered = normalizeCode(accessCodeInput.value);
+        if (!entered) {
+          accessFeedback.className = 'mt-2.5 min-h-[1.25rem] text-xs font-medium text-amber-300';
+          accessFeedback.textContent = 'Lütfen önce erişim kodunu yaz.';
+          accessCodeInput.focus();
+          return;
+        }
+
+        const vipTarget = normalizeCode(config.vipCode || DEFAULT_CONFIG.vipCode);
+        const stdTarget = normalizeCode(config.standardCode || DEFAULT_CONFIG.standardCode);
+
+        if (entered === vipTarget) {
+          unlockWithTier('vip', 'VIP (1.000 ₺) erişimi açıldı! 20 soru hakkı ve sesli okuma aktif.');
+        } else if (entered === stdTarget) {
+          unlockWithTier('standard', 'Standart (200 ₺) erişimi açıldı! 5 soru hakkı aktif (yazılı yorum ve sohbet).');
+        } else {
+          accessFeedback.className = 'mt-2.5 min-h-[1.25rem] text-xs font-medium text-rose-300';
+          accessFeedback.textContent = 'Bu erişim kodu tanınmadı. Kodu kontrol et veya paketlerden seçim yap.';
+        }
+      }
+
+      // Kahve falı fotoğraf seçimi
+      coffeePhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        if (!file.type || !file.type.startsWith('image/')) {
+          coffeeResultBox.textContent = 'Lütfen geçerli bir görsel dosyası (JPG, PNG, WEBP) seç.';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          coffeePhotoDataUrl = String(reader.result || '');
+          coffeePhotoName = file.name || 'fincan-fotografi';
+          coffeeFileName.textContent = coffeePhotoName;
+          coffeeFileLabel.textContent = `Seçilen görsel: ${coffeePhotoName}`;
+          coffeePreviewImg.src = coffeePhotoDataUrl;
+          coffeePreviewBox.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearCoffeePhotoBtn.addEventListener('click', () => {
+        coffeePhotoDataUrl = '';
+        coffeePhotoName = '';
+        coffeePhotoInput.value = '';
+        coffeeFileLabel.textContent = 'Fincan veya tabak fotoğrafı seç';
+        coffeePreviewBox.classList.add('hidden');
+        coffeePreviewImg.src = '';
+      });
+
+      // Gerçek insan sohbeti gibi uzun, samimi ve detaylı kahve falı yorumu
+      function buildCoffeeReading(mood, fileName, vip) {
+        const moodBlocks = {
+          genel: {
+            title: 'Genel Yaşam & Enerji Akışı',
+            intro:
+              'Canım, şöyle fincanını önüme alıp içine biraz dikkatli baktığımda ilk hissettiğim şey içindeki o yoğun ama dışarıya çok yansıtmayıp kendi içinde taşıdığın kalabalık. Sanki gündelik hayatında gülüp geçiyor, işlerini toparlıyor, etrafındakilere yetişmeye çalışıyorsun ama bir köşede "Acaba bundan sonra ne olacak, ne zaman gerçekten içim rahatlayacak?" diye düşünen bir tarafın hep uyanık durmuş.',
+            body:
+              'Fincanın dibinden kıvrılarak yukarı doğru çıkan çizgiler, bekleyen ya da biraz ağır ilerleyen bir konunun artık çözülmeye ve kıpırdamaya başladığını gösteriyor. Fincanın yan duvarlarındaki o ince dallanmalar, kafandaki seçeneklerin çoğaldığını ama hangisinin sana daha iyi geleceğini ayırt etmeye başladığını söylüyor. Tabağa süzülen küçük izler ise ufak aksaklıkların morali bozmasına izin vermemen gerektiğini, asıl akışın biraz daha geniş bir pencereden okunması gerektiğini anlatıyor.',
+            advice:
+              'Sana dostane ve içten söyleyeyim; her şeyi tek başına omuzlayıp kendini yormak zorunda değilsin. Birkaç gün daha gözlemde kal, kalbini yoran detayları zorlamadan netleştir ve kendi sınırlarını koruyarak ilerle. Önümüzdeki günlerde hem kafanın içi hem de çevrendeki gündem çok daha anlaşılır bir hale gelecek.',
+          },
+          ask: {
+            title: 'Aşk, Gönül & İlişkiler',
+            intro:
+              'Fincana kalp ve gönül gözüyle baktığımda içeride oldukça hassas, duygu yüklü ama bir o kadar da umut taşıyan bir tablo görüyorum. Sanki içinde tuttuğun, kırılmamak ya da yanlış anlaşılmamak için kelimelere dökmekte zorlandığın ya da karşındaki kişinin tavırlarını satır aralarından okumaya çalıştığın bir mesele var.',
+            body:
+              'Fincanın gövdesinde birbirine yaklaşan çizgiler, aradaki mesafelerin donup kalmayacağını, samimi bir konuşma veya duygusal bir yakınlaşma ihtimalinin güçlendiğini söylüyor. Üst kısımdaki açık ve aydınlık alanlar ise geçmişte yaşanmış soğuklukların veya kırgınlıkların artık eskisi kadar ağır basmadığını, üstünün yavaş yavaş durulduğunu gösteriyor.',
+            advice:
+              'Gönül işlerinde en çok yoran şey, kafamızda kurduğumuz senaryolarla gerçekleri birbirine karıştırmaktır. Karşındakinin ne düşündüğünü tahmin etmeye çalışmak yerine içten, sakin ve açık bir dille kendi duygularını ifade etmek çok daha sağlıklı olur. Kalbini tamamen kapatma ama kendi değerini de her şeyin üstünde tut.',
+          },
+          kariyer: {
+            title: 'Kariyer, İş & Bereket',
+            intro:
+              'Fincana iş, emek ve bereket gözüyle baktığımda ilk dikkatimi çeken şey, bugüne kadar verdiğin emeğin öylece kaybolmadığı. Belki uzun süredir çabaladığın, kafanda plan kurduğun ya da "Bu işin sonu nereye varacak?" diye düşündüğün bir emeğin izleri fincanın kıvrımlarında netleşmiş.',
+            body:
+              'Yukarı doğru uzanan hatlar; iş, eğitim veya kazanç alanında yeni bir kapının aralanabileceğini, bir görüşmenin veya teklifin gündeme gelebileceğini işaret ediyor. Tabağın kenarında biriken ince noktalar ise harcama ve planlama tarafında temkinli olman gerektiğini, acele kararlar yerine hesaplı adımların seni çok daha güvende tutacağını gösteriyor.',
+            advice:
+              'Bu dönemde sabırsızlanıp yarım işleri bırakmak yerine adım adım sağlam ilerlemek sana en büyük kazancı getirecek. Emeğinin karşılığını görmeye yaklaşırken kendi planına güven ve aceleyle verilen büyük sözlerden uzak dur. Önümüzdeki günlerde iş ve bereket tarafında yüzünü güldürecek hareketlenmeler var.',
+          },
+        };
+
+        const picked = moodBlocks[mood] || moodBlocks.genel;
+        const vipPart = vip
+          ? '\n\nVIP Sesli & Derin Rehber Notu: Sembollerin birleşimine biraz daha derin ve samimi baktığımda, yakın zamanda alacağın bir haberin veya yapacağın içten bir konuşmanın kafandaki düğümü çözeceğini hissediyorum. İstersen bu yorumu sesli dinlerken gözlerini bir an kapatıp iç sesinin sana ne söylediğine kulak ver; şu an doğru frekanstasın ve adım adım toparlanıyorsun.'
+          : '';
+
+        return [
+          `Fincan Görseli: ${fileName}`,
+          `Konu Odağı: ${picked.title}`,
+          '',
+          picked.intro,
+          '',
+          picked.body,
+          '',
+          picked.advice + vipPart,
+        ].join('\n');
+      }
+
+      interpretCoffeeBtn.addEventListener('click', () => {
+        if (!unlockedTier) {
+          accessFeedback.className = 'mt-2.5 min-h-[1.25rem] text-xs font-medium text-amber-300';
+          accessFeedback.textContent = 'Kahve falı yorumu için önce erişim kodunu girerek odayı aç.';
+          return;
+        }
+
+        if (!coffeePhotoDataUrl) {
+          coffeeResultBox.textContent =
+            'Fincanına bakıp sana içten bir yorum yapabilmem için önce kahve fincanının veya tabağının fotoğrafını yüklemelisin.';
+          return;
+        }
+
+        const reading = buildCoffeeReading(coffeeMoodSelect.value, coffeePhotoName, isVipActive());
+        lastCoffeeText = reading;
+        coffeeResultBox.textContent = reading;
+
+        // Otomatik sesli anlatım yalnızca VIP pakette çalışır
+        if (isVipActive()) {
+          speakVipText(reading);
+        } else {
+          stopSpeech();
+        }
+      });
+
+      // Tarot açılımı
+      function drawThreeCards() {
+        const pool = [...TAROT_DECK];
+        const selected = [];
+        for (let i = 0; i < 3; i += 1) {
+          const idx = Math.floor(Math.random() * pool.length);
+          selected.push(pool.splice(idx, 1)[0]);
+        }
+        return selected;
+      }
+
+      function renderTarotCards(cards, flipAll) {
+        drawnCards = cards;
+        const positions = ['Geçmiş İz', 'Şimdiki Hal', 'Önündeki Yol'];
+        const phaseTexts = ['past', 'present', 'future'];
+
+        cards.forEach((card, idx) => {
+          const nameEl = document.getElementById(`tarotName${idx}`);
+          const descEl = document.getElementById(`tarotDesc${idx}`);
+          const cardEl = tarotCardsEls[idx];
+
+          if (nameEl) nameEl.textContent = card.name;
+          if (descEl) descEl.textContent = card[phaseTexts[idx]] || card.short;
+          if (cardEl) {
+            cardEl.classList.toggle('is-flipped', Boolean(flipAll));
+          }
+        });
+
+        const summary = [
+          `1. Kart — ${positions[0]} (${cards[0].name}):\n${cards[0].past}`,
+          `2. Kart — ${positions[1]} (${cards[1].name}):\n${cards[1].present}`,
+          `3. Kart — ${positions[2]} (${cards[2].name}):\n${cards[2].future}`,
+          `Genel Bakış:\nBu üç kart bir arada değerlendirildiğinde ${cards[0].name} ile başlayan sürecin ${cards[1].name} enerjisiyle olgunlaştığını ve ${cards[2].name} kartıyla birlikte önünde daha aydınlık bir sayfa açıldığını hissediyoruz. Kendine biraz zaman tanıdığında kartların verdiği mesajın hayatında nasıl karşılık bulduğunu daha net göreceksin.`,
+        ].join('\n\n');
+
+        lastTarotText = summary;
+        tarotResultBox.textContent = summary;
+
+        if (isVipActive()) {
+          speakVipText(summary);
+        } else {
+          stopSpeech();
+        }
+      }
+
+      drawTarotBtn.addEventListener('click', () => {
+        if (!unlockedTier) {
+          accessFeedback.className = 'mt-2.5 min-h-[1.25rem] text-xs font-medium text-amber-300';
+          accessFeedback.textContent = 'Tarot açılımı için önce erişim kodunu girerek odayı aç.';
+          return;
+        }
+        const cards = drawThreeCards();
+        renderTarotCards(cards, true);
+      });
+
+      tarotCardsEls.forEach((cardEl) => {
+        cardEl.addEventListener('click', () => {
+          if (!unlockedTier) return;
+          if (!drawnCards.length) {
+            const cards = drawThreeCards();
+            renderTarotCards(cards, true);
+            return;
+          }
+          cardEl.classList.toggle('is-flipped');
+        });
+      });
+
+      // Soru-cevap sohbeti (samimi, uzun ve sohbet havasında)
+      function appendChatBubble(sender, text, isUser) {
+        const bubble = document.createElement('div');
+        bubble.className = isUser
+          ? 'ml-auto max-w-[88%] rounded-2xl border border-amber-300/30 bg-amber-400/15 p-3.5 text-sm leading-relaxed text-amber-50'
+          : 'mr-auto max-w-[88%] rounded-2xl border border-white/10 bg-velvet/75 p-4 text-sm leading-relaxed text-purple-100';
+
+        const roleLabel = document.createElement('span');
+        roleLabel.className = isUser
+          ? 'mb-1 block text-xs font-semibold text-amber-200'
+          : 'mb-1 block text-xs font-semibold text-purple-200/85';
+        roleLabel.textContent = sender;
+
+        const bodyText = document.createElement('div');
+        bodyText.className = 'whitespace-pre-line';
+        bodyText.textContent = text;
+
+        bubble.appendChild(roleLabel);
+        bubble.appendChild(bodyText);
+        chatMessagesBox.appendChild(bubble);
+        chatMessagesBox.scrollTop = chatMessagesBox.scrollHeight;
+      }
+
+      function generateGuideReply(question) {
+        const q = question.toLowerCase();
+        const hasCoffeeContext = Boolean(lastCoffeeText);
+        const hasTarotContext = Boolean(lastTarotText);
+
+        let mainReply =
+          'Canım, sorunu okurken ilk hissettiğim şey bu konunun seni gerçekten içten içe meşgul ettiği. Bazen dışarıdan bakıldığında her şey normal görünür ama insanın içinde çözmeye çalıştığı ince bir sızı ya da kararsızlık olur. Bu noktada kendini aceleye getirip sıkıştırmak yerine, olayların akışını biraz daha sakin ve samimi bir yerden değerlendirmek sana çok iyi gelecektir.';
+
+        if (q.includes('aşk') || q.includes('sev') || q.includes('ilişki') || q.includes('özle') || q.includes('barış') || q.includes('ayrıl')) {
+          mainReply =
+            'Gönül ve ilişki konularında insan en çok belirsizlikten ve karşılık bulamama korkusundan yorulur. Soruna bakınca kalbinde bir şeylerin tam netleşmediğini, aradaki bağı ya da karşındaki kişinin samimiyetini daha açık görmek istediğini hissediyorum. İçinde biriken duyguları sessizce büyütmek yerine yumuşak ama net bir dille konuşmak hem senin yükünü hafifletir hem de ilişkinin yönünü daha gerçekçi görmeni sağlar. Kendini kıymetli hissetmediğin hiçbir yerde fazla beklememeye özen göster.';
+        } else if (q.includes('iş') || q.includes('para') || q.includes('kariyer') || q.includes('okul') || q.includes('sınav') || q.includes('terfi') || q.includes('maaş')) {
+          mainReply =
+            'İş, eğitim ve maddi konularda verdiğin emeğin karşılığını görmek istemen çok anlaşılır. Şu an süreçte bazı şeyler ağır ilerliyormuş gibi gelse de arka planda yeni bir düzen kuruluyor. Planlarını aceleye getirmeden, attığın adımları sağlamlaştırarak devam etmelisin. Özellikle maddi konularda ani kararlar yerine ölçülü davranmak ileride sana hem huzur hem de sağlam bir nefes alanı sağlayacak.';
+        } else if (q.includes('ne zaman') || q.includes('yakın') || q.includes('gelecek') || q.includes('hafta') || q.includes('ay')) {
+          mainReply =
+            'Zamanlama sorularında en sağlıklı bakış, günü gününe kendini sıkmak yerine taşların yerine oturacağı anı görmektir. Önümüzdeki süreçte gündeminde hareketlenme, beklediğin bazı konuların daha netleşmesi ve içini rahatlatacak gelişmeler öne çıkıyor. Sabrını zorlayan o bekleme hali kalıcı değil; şartlar denk geldiğinde işlerin çok daha akıcı ilerlediğini fark edeceksin.';
+        }
+
+        const contextNotes = [];
+        if (hasCoffeeContext) {
+          contextNotes.push('Az önce baktığımız kahve fincanındaki izler de içindeki bu arayışı ve yakında gelecek ferahlığı destekliyor.');
+        }
+        if (hasTarotContext) {
+          contextNotes.push(`Çektiğin ${drawnCards.map((c) => c.name).join(', ')} kartları da bu süreçte sezgilerinle mantığın arasındaki dengeyi koruman gerektiğini hatırlatıyor.`);
+        }
+
+        const vipTouch = isVipActive()
+          ? '\n\nVIP Samimi Not: Bu yanıtı sesli olarak da dinleyebilirsin; aklına takılan başka bir nokta varsa 20 soruluk hakkın dahilinde tek tek, hiç acele etmeden birlikte açabiliriz.'
+          : '';
+
+        const extra = contextNotes.length ? `\n\n${contextNotes.join(' ')}` : '';
+        const closing = '\n\nAklında bu konuyla bağlantılı başka bir ayrıntı veya sormak istediğin yeni bir soru varsa buradayım, rahatça yazabilirsin.';
+
+        return `${mainReply}${extra}${vipTouch}${closing}`;
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!unlockedTier) {
+          accessFeedback.className = 'mt-2.5 min-h-[1.25rem] text-xs font-medium text-amber-300';
+          accessFeedback.textContent = 'Soru sormak için önce erişim kodunu girerek odayı aç.';
+          return;
+        }
+
+        const remaining = getRemainingQuestions();
+        if (remaining <= 0) {
+          updateAccessUI();
+          return;
+        }
+
+        const question = chatInput.value.trim();
+        if (!question) {
+          chatInput.focus();
+          return;
+        }
+
+        questionsAskedCount += 1;
+        appendChatBubble('Sen', question, true);
+        chatInput.value = '';
+
+        const reply = generateGuideReply(question);
+        lastChatText = reply;
+        appendChatBubble('Mistik Rehber', reply, false);
+
+        updateAccessUI();
+
+        // Otomatik sesli okuma yalnızca VIP pakette
+        if (isVipActive()) {
+          speakVipText(reply);
+        } else {
+          stopSpeech();
+        }
+      });
+
+      // Şikâyet kayıtları
+      function renderComplaints() {
+        complaintCountLabel.textContent = `${complaintsList.length} kayıt`;
+        if (!complaintsList.length) {
+          complaintListBox.innerHTML =
+            '<p class="text-xs text-purple-300/65">Henüz kayıtlı bir şikâyet bulunmuyor.</p>';
+          return;
+        }
+
+        complaintListBox.innerHTML = '';
+        complaintsList.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'rounded-xl border border-white/10 bg-velvet/55 p-3';
+
+          const topLine = document.createElement('div');
+          topLine.className = 'flex flex-wrap items-center justify-between gap-2 text-xs';
+
+          const authorTopic = document.createElement('span');
+          authorTopic.className = 'font-semibold text-amber-200';
+          authorTopic.textContent = `${item.name} • ${item.topic}`;
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'text-purple-300/65';
+          dateSpan.textContent = item.dateText;
+
+          const msgEl = document.createElement('p');
+          msgEl.className = 'mt-1.5 whitespace-pre-line text-xs leading-relaxed text-purple-100/90';
+          msgEl.textContent = item.message;
+
+          topLine.appendChild(authorTopic);
+          topLine.appendChild(dateSpan);
+          row.appendChild(topLine);
+          row.appendChild(msgEl);
+          complaintListBox.appendChild(row);
+        });
+      }
+
+      complaintForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = complaintText.value.trim();
+        if (!msg) {
+          complaintFeedback.className = 'text-xs text-amber-300';
+          complaintFeedback.textContent = 'Lütfen önce şikâyet veya mesaj metnini yaz.';
+          complaintText.focus();
+          return;
+        }
+
+        const nameVal = complaintName.value.trim() || 'Misafir';
+        const topicVal = complaintTopic.value || 'Diğer Şikâyet';
+        const now = new Date();
+        const dateText = now.toLocaleString('tr-TR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+
+        complaintsList.unshift({
+          name: nameVal,
+          topic: topicVal,
+          message: msg,
+          dateText,
+        });
+
+        saveComplaints(complaintsList);
+        renderComplaints();
+
+        complaintText.value = '';
+        complaintFeedback.className = 'text-xs text-emerald-300';
+        complaintFeedback.textContent = 'Şikâyetin kaydedildi.';
+      });
+
+      // Sesli okuma butonları (VIP korumalı)
+      speakCoffeeBtn.addEventListener('click', () => {
+        if (!isVipActive()) return;
+        speakVipText(lastCoffeeText || coffeeResultBox.textContent);
+      });
+
+      speakTarotBtn.addEventListener('click', () => {
+        if (!isVipActive()) return;
+        speakVipText(lastTarotText || tarotResultBox.textContent);
+      });
+
+      speakChatBtn.addEventListener('click', () => {
+        if (!isVipActive()) return;
+        speakVipText(lastChatText);
+      });
+
+      unlockBtn.addEventListener('click', handleCodeSubmit);
+      accessCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleCodeSubmit();
+        }
+      });
+
+      lockSessionBtn.addEventListener('click', lockSession);
+
+      focusCodeBtn.addEventListener('click', () => {
+        accessCodeInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        accessCodeInput.focus();
+      });
+
+      openPackagesTopBtn.addEventListener('click', () => {
+        packagesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Yönetici ayarları (?admin=1 veya Ctrl+Shift+A)
+      function openAdminPanel() {
+        cfgStandardCode.value = config.standardCode;
+        cfgVipCode.value = config.vipCode;
+        cfgStandardUrl.value = config.standardUrl;
+        cfgVipUrl.value = config.vipUrl;
+        adminSaveStatus.textContent = '';
+        adminPanelSection.classList.remove('hidden');
+        adminPanelSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      closeAdminBtn.addEventListener('click', () => {
+        adminPanelSection.classList.add('hidden');
+      });
+
+      saveConfigBtn.addEventListener('click', () => {
+        config = {
+          standardCode: normalizeCode(cfgStandardCode.value) || DEFAULT_CONFIG.standardCode,
+          vipCode: normalizeCode(cfgVipCode.value) || DEFAULT_CONFIG.vipCode,
+          standardUrl: String(cfgStandardUrl.value || '').trim(),
+          vipUrl: String(cfgVipUrl.value || '').trim(),
+        };
+        saveConfig(config);
+        applyPackageLinks();
+        adminSaveStatus.textContent = 'Ayarlar kaydedildi.';
+      });
+
+      resetConfigBtn.addEventListener('click', () => {
+        config = { ...DEFAULT_CONFIG };
+        saveConfig(config);
+        cfgStandardCode.value = config.standardCode;
+        cfgVipCode.value = config.vipCode;
+        cfgStandardUrl.value = config.standardUrl;
+        cfgVipUrl.value = config.vipUrl;
+        applyPackageLinks();
+        adminSaveStatus.textContent = 'Varsayılan ayarlara dönüldü.';
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          openAdminPanel();
+        }
+      });
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') {
+          openAdminPanel();
+        }
+      } catch (err) {
+        // URL parametresi okunamazsa geç
+      }
+
+      // İlk yükleme
+      applyPackageLinks();
+      renderComplaints();
+      const savedTier = readSessionTier();
+      if (savedTier === 'vip' || savedTier === 'standard') {
+        unlockWithTier(savedTier);
+      } else {
+        updateAccessUI();
+      }
+    })();
+  </script>
+</body>
+</html>
